@@ -2,6 +2,8 @@
 
 Parcours React et Next.js (App Router) en six projets, avec TypeScript, Prisma et des tests Vitest. Chaque projet a son `.devcontainer`, ses tests et un README qui explique les concepts clés.
 
+Feuille de route semaine par semaine : `ROADMAP.md`.
+
 ## Projets
 
 | Projet | Concepts principaux | Tests |
