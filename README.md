@@ -1,6 +1,6 @@
 # courses-reactjs
 
-Parcours React et Next.js (App Router) en six projets, avec TypeScript, Prisma et des tests Vitest. Chaque projet a son `.devcontainer`, ses tests et un README qui explique les concepts clés.
+Parcours React et Next.js (App Router) en sept projets, avec TypeScript, Prisma et des tests Vitest. Chaque projet a son `.devcontainer`, ses tests et un README qui explique les concepts clés.
 
 Feuille de route semaine par semaine : `ROADMAP.md`.
 
@@ -14,6 +14,7 @@ Feuille de route semaine par semaine : `ROADMAP.md`.
 | `config-profils-next` | `.env*`, `NEXT_PUBLIC_`, `useSyncExternalStore`, `useId` | 7 |
 | `cache-async-next` | cache TTL, invalidation, `useOptimistic`, `useTransition` | 9 |
 | `capstone-next` | `useReducer`, hook personnalisé, `useMemo`, `Suspense` | 9 |
+| `react-avance-next` | Server Actions, `useActionState`, `useRef`, `memo`, `useDeferredValue`, `use()`, `createPortal`, gestion d'erreur | 12 |
 
 ## Cours
 
