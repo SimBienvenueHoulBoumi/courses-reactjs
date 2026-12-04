@@ -1,0 +1,18 @@
+// Migration 2 : ajout du stock. Chaque évolution du schéma devient une nouvelle migration,
+// jamais une modification d'une migration déjà appliquée.
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Product {
+  id    Int    @id @default(autoincrement())
+  name  String
+  price Int
+  // Valeur par défaut : les lignes existantes reçoivent 0 au moment de la migration.
+  stock Int    @default(0)
+}

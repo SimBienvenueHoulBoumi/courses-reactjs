@@ -1,0 +1,10 @@
+{
+  "name": "migrations-prisma",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-24-bookworm",
+  "postCreateCommand": "npm install && npx prisma migrate deploy",
+  "customizations": {
+    "vscode": {
+      "extensions": ["Prisma.prisma", "vitest.explorer"]
+    }
+  }
+}

@@ -1,0 +1,8 @@
+node_modules
+.next
+out
+coverage
+src/generated
+*.db
+*.db-journal
+package-lock.json

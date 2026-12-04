@@ -1,0 +1,24 @@
+// Relation un-à-plusieurs : un auteur écrit plusieurs livres.
+// La clé étrangère authorId est portée par Book, comme @ManyToOne en Java.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Author {
+  id    Int    @id @default(autoincrement())
+  name  String
+  books Book[]
+}
+
+model Book {
+  id       Int    @id @default(autoincrement())
+  title    String
+  author   Author @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  authorId Int
+}
