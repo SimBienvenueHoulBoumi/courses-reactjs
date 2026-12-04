@@ -5,7 +5,7 @@ Deux parcours indépendants, à faire dans l'ordre de chaque tableau. Chaque sem
 | Parcours | Durée | Où se trouve le code |
 |---|---|---|
 | Spring Boot (Java 21, Gradle) | 8 semaines | dépôt `courses-springboot` |
-| React / Next.js (TypeScript, Prisma) | 6 semaines | dépôt `courses-reactjs` |
+| React / Next.js (TypeScript, Prisma) | 7 semaines | dépôt `courses-reactjs` |
 
 ## Prérequis
 
@@ -26,7 +26,7 @@ Deux parcours indépendants, à faire dans l'ordre de chaque tableau. Chaque sem
 | 7 | `config-profils`, `cache-async` | Profils, configuration validée, `@Cacheable`, `@CacheEvict`, `@Async` | Expliquer pourquoi un appel interne ne passe pas par le cache |
 | 8 | `capstone-gestion-projets` | Intégration de tout le parcours | Expliquer le rôle de chaque couche et où vit chaque règle de sécurité |
 
-## Parcours React / Next.js — 6 semaines
+## Parcours React / Next.js — 7 semaines
 
 Lis les cours dans `cours/` avant les projets qui s'y rattachent.
 
@@ -38,11 +38,12 @@ Lis les cours dans `cours/` avant les projets qui s'y rattachent.
 | 4 | `config-profils-next` | `.env*`, `NEXT_PUBLIC_`, validation, `useSyncExternalStore`, `useId` | Expliquer pourquoi un secret ne porte jamais `NEXT_PUBLIC_` |
 | 5 | `cache-async-next` | Cache TTL, invalidation, `useOptimistic`, `useTransition` | Expliquer ce que fait `useOptimistic` quand la sauvegarde échoue |
 | 6 | `capstone-next` | `useReducer`, hook personnalisé, `useMemo`, `Suspense` | Écrire un reducer pur et le tester sans React |
+| 7 | `react-avance-next` | Server Actions, `useActionState`, `useRef`, `memo`, `useDeferredValue`, `use()`, `createPortal`, `error.tsx` | Écrire une Server Action validée côté serveur et expliquer pourquoi `ref.current` ne déclenche pas de rendu |
 
 ## Critères de passage
 
 - **Spring Boot** : au moins 14 des 19 cases de l'auto-évaluation du README racine cochées avant la semaine 8.
-- **React / Next.js** : au moins 6 des 8 cases cochées avant la semaine 6.
+- **React / Next.js** : au moins 6 des 8 cases cochées avant la semaine 6, et 7 des 8 avant la semaine 7.
 - Une semaine n'est validée que si son projet passe ses tests **et** que tu sais refaire un exercice de la semaine sans l'ouvrir.
 
 ## Après le parcours
