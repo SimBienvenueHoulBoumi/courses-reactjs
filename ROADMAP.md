@@ -1,63 +1,52 @@
-# Feuille de route — Spring Boot et React / Next.js
+# Feuille de route — React / Next.js
 
-Deux parcours indépendants, à faire dans l'ordre de chaque tableau. Chaque semaine a un objectif, un ou plusieurs projets, et une validation : tu ne passes à la semaine suivante que si tu sais faire la validation **sans documentation**.
+Parcours en treize semaines, à faire dans l'ordre. Chaque semaine a un objectif, un ou plusieurs cours, un ou plusieurs projets pratiques, et une validation : tu ne passes à la semaine suivante que si tu sais faire la validation **sans documentation**.
 
 | Parcours | Durée | Où se trouve le code |
-|---|---|---|
-| Spring Boot (Java 21, Gradle) | 8 semaines | dépôt `courses-springboot` |
-| React / Next.js (TypeScript, Prisma) | 7 semaines | dépôt `courses-reactjs` |
+|----------|-------|----------------------|
+| React / Next.js (TypeScript, Prisma) | 13 semaines | dépôt `courses-reactjs` |
 
 ## Prérequis
 
-- **Spring Boot** : Java 21, Gradle (wrapper inclus dans chaque projet), VS Code ou IntelliJ avec les devcontainers.
 - **React / Next.js** : Node 24 et npm, VS Code avec les devcontainers. Les projets Prisma utilisent SQLite (fichier local, rien à installer).
+- **TypeScript** : bases (voir cours `03-typescript-react.md`).
 - **Les deux** : Git, et l'habitude de lire un test qui échoue avant de toucher au code.
 
-## Parcours Spring Boot — 8 semaines
+## Parcours React / Next.js — 13 semaines
 
-| Semaine | Projet | Concepts | Validation |
-|---|---|---|---|
-| 1 | `ntiers-taskmanagers` | Controller → Service → Repository, JPA, codes HTTP | Écrire de mémoire un `@GetMapping` qui renvoie 404 |
-| 2 | `tests-taskmanagers` | Tests unitaires, slices `@DataJpaTest` et `@WebMvcTest`, intégration | Expliquer pourquoi un stub inutile fait échouer Mockito |
-| 3 | `exceptions-taskmanagers` | Exceptions métier, `@RestControllerAdvice`, `ProblemDetail` | Écrire un handler qui renvoie un `ProblemDetail` |
-| 4 | `clean`, `modular`, `hexagonal` | Architectures : dépendances, ports, adaptateurs | Expliquer pourquoi le domaine d'`hexagonal` n'a aucune annotation Spring |
-| 5 | `jpa-relations`, `flyway-migrations` | Relations, `cascade`, `orphanRemoval`, N+1, migrations SQL | Corriger un N+1 ; ajouter une migration sans modifier les précédentes |
-| 6 | `securite-jwt` | Spring Security, JWT, rôles, 401 contre 403 | Ajouter une route réservée à ADMIN avec son test de 403 |
-| 7 | `config-profils`, `cache-async` | Profils, configuration validée, `@Cacheable`, `@CacheEvict`, `@Async` | Expliquer pourquoi un appel interne ne passe pas par le cache |
-| 8 | `capstone-gestion-projets` | Intégration de tout le parcours | Expliquer le rôle de chaque couche et où vit chaque règle de sécurité |
-
-## Parcours React / Next.js — 7 semaines
-
-Lis les cours dans `cours/` avant les projets qui s'y rattachent.
-
-| Semaine | Lecture et projet | Concepts | Validation |
-|---|---|---|---|
-| 1 | `cours/01-hooks.md` puis `relations-prisma` | Hooks, Prisma, relations, routes API, page serveur | Expliquer pourquoi un composant serveur ne peut pas utiliser `useState` |
-| 2 | `migrations-prisma` | Migrations, `useState`, `useEffect`, hook personnalisé | Expliquer pourquoi une migration appliquée ne se modifie jamais |
-| 3 | `cours/02-contexts.md` puis `securite-jwt-next` | JWT en cookie httpOnly, rôles, `useContext`, `useMemo`, `useCallback` | Ajouter un contexte de thème avec son hook de garde |
-| 4 | `config-profils-next` | `.env*`, `NEXT_PUBLIC_`, validation, `useSyncExternalStore`, `useId` | Expliquer pourquoi un secret ne porte jamais `NEXT_PUBLIC_` |
-| 5 | `cache-async-next` | Cache TTL, invalidation, `useOptimistic`, `useTransition` | Expliquer ce que fait `useOptimistic` quand la sauvegarde échoue |
-| 6 | `capstone-next` | `useReducer`, hook personnalisé, `useMemo`, `Suspense` | Écrire un reducer pur et le tester sans React |
-| 7 | `react-avance-next` | Server Actions, `useActionState`, `useRef`, `memo`, `useDeferredValue`, `use()`, `createPortal`, `error.tsx` | Écrire une Server Action validée côté serveur et expliquer pourquoi `ref.current` ne déclenche pas de rendu |
+| Semaine | Cours | Concepts | Projet pratique | Validation |
+|---------|-------|----------|-----------------|------------|
+| 1 | `cours/01-hooks.md` | Règles des hooks, `useState`, `useEffect`, `useMemo`/`useCallback`, `useReducer`, hooks personnalisés, hooks React 19 | `relations-prisma` | Expliquer pourquoi un composant serveur ne peut pas utiliser `useState` |
+| 2 | `cours/02-contexts.md` | Context API, prop drilling, `createContext`, `Provider`, hook de garde, re-rendus | `securite-jwt-next` | Ajouter un contexte de thème avec son hook de garde, sans passer par des props |
+| 3 | `cours/03-typescript-react.md` | Typer les props, événements, génériques, discriminated unions, utility types | `config-profils-next` | Créer un type `AuthState` modélisant `idle` / `authenticated` / `error` avec une discriminated union |
+| 4 | `cours/04-tests-react.md` | React Testing Library, Vitest, `renderHook`, mocks, tests de composants et de contexte | `migrations-prisma` | Écrire un test qui vérifie que `useAuth` lance une erreur hors du `AuthProvider` |
+| 5 | `cours/05-etat-global.md` | Context API vs Zustand, abonnement sélectif, persistance, quand utiliser quoi | `cache-async-next` | Remplacer `AuthContext` par un store Zustand avec persistance `localStorage` |
+| 6 | `cours/06-formulaires.md` | React Hook Form + Zod, validation, champs dynamiques, erreurs serveur | `capstone-next` | Créer un formulaire de login avec email requis + format email, mot de passe requis + 8 caractères minimum |
+| 7 | `cours/07-data-fetching.md` | `useEffect` vs TanStack Query vs SWR, cache, dédoublonnage, retry, invalidation, mutations | `react-avance-next` | Remplacer un `useEffect` de chargement par `useQuery`, et invalider le cache après une mutation |
+| 8 | `cours/08-server-client-components.md` | Server vs Client Components, `"use client"`, pattern children, contexte côté client | `capstone-next` | Expliquer pourquoi un composant serveur ne peut pas utiliser `useState` ; isoler l'interactivité dans des Client Components |
+| 9 | `cours/09-nextjs-avance.md` | Server Actions, Route Handlers, Middleware, ISR/SSG, revalidation | `securite-jwt-next` | Créer une Middleware qui protège les routes `/dashboard` ; créer une Server Action de suppression avec invalidation de cache |
+| 10 | `cours/10-deploiement.md` | Variables d'environnement, `.env.production`, Vercel, Docker, Kubernetes | (aucun projet dédié) | Créer un `.env.example`, déployer sur Vercel ou builder une image Docker |
+| 11 | `cours/11-accessibilite.md` | HTML sémantique, focus clavier, labels, ARIA, contrastes, tests manuels | `securite-jwt-next` | Naviguer au clavier dans l'application ; associer un label à chaque champ de formulaire |
+| 12 | `cours/12-performance.md` | Images Next.js, `next/font`, Core Web Vitals (LCP, INP, CLS), Suspense, `React.memo`, virtualisation | `capstone-next` | Remplacer les `` par `<Image>` ; configurer `next/font` ; mesurer le LCP avec Lighthouse |
+| 13 | `cours/13-ecosysteme-ui.md` | Tailwind CSS, shadcn/ui, design system, composants réutilisables | `capstone-next` | Initialiser Tailwind ; ajouter le composant `Button` de shadcn/ui ; créer un `TaskCard` réutilisable |
 
 ## Critères de passage
 
-- **Spring Boot** : au moins 14 des 19 cases de l'auto-évaluation du README racine cochées avant la semaine 8.
-- **React / Next.js** : au moins 6 des 8 cases cochées avant la semaine 6, et 7 des 8 avant la semaine 7.
+- **React / Next.js** : au moins 15 des 20 cases de l'auto-évaluation du README cochées avant la semaine 13.
 - Une semaine n'est validée que si son projet passe ses tests **et** que tu sais refaire un exercice de la semaine sans l'ouvrir.
-
-## Après le parcours
-
-Ce parcours ne couvre pas tout. Les étapes suivantes, dans l'ordre conseillé :
-
-1. **Persistance réelle** : remplacer les dépôts en mémoire par une base PostgreSQL, avec un conteneur de test.
-2. **Tests de bout en bout** : Playwright sur une application Next.js.
-3. **Déploiement** : construire une image, la lancer dans un pod Kubernetes, lire ses logs et ses métriques.
-4. **Observabilité** : Actuator côté Spring, traces et erreurs côté Next.js.
-5. **Un projet personnel** : refaire un des projets de zéro, avec un sujet que tu choisis.
 
 ## Comment avancer
 
 - Une semaine = un commit par exercice, pour garder une trace de ta progression.
 - Quand tu bloques, lis le test qui échoue avant de chercher la solution.
 - Refais une semaine entière si tu n'arrives pas à expliquer la validation à voix haute.
+
+## Après le parcours
+
+Ce parcours ne couvre pas tout. Les étapes suivantes, dans l'ordre conseillé :
+
+1. **Tests de bout en bout** : Playwright sur une application Next.js.
+2. **Persistance réelle** : remplacer les données en mémoire par une base PostgreSQL, avec un conteneur de test.
+3. **Déploiement** : construire une image, la lancer dans un pod Kubernetes, lire ses logs et ses métriques.
+4. **Observabilité** : traces et erreurs côté Next.js.
+5. **Un projet personnel** : refaire un des projets de zéro, avec un sujet que tu choisis.
